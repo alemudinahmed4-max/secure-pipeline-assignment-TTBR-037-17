@@ -1,0 +1,28 @@
+apiVersion: devsecops.policy/v1
+kind: SecurityGatePolicy
+metadata:
+  name: secure-pipeline-gates
+  owner: TTBR/037/17
+
+gates:
+  hard_gate:
+    severities:
+      - CRITICAL
+    action: fail
+    block_merge: true
+
+  soft_gate:
+    severities:
+      - MEDIUM
+      - LOW
+    action: warn
+    upload_report: true
+    block_merge: false
+
+exceptions:
+  - id: EX-TTBR-037-17-01
+    cve: CVE-2024-0000
+    package: example-pkg
+    reason: Temporary exception for lab verification
+    expires_on: "2027-01-19"
+    approved_by: security-lead
